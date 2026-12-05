@@ -43,6 +43,10 @@ ENTRY_TEXT = (
 
 
 def main() -> None:
+    # Guard the competition's gate (entry.txt must be 1-300 UTF-8 chars):
+    # fail loudly at build time rather than silently shipping a bad entry.
+    assert 1 <= len(ENTRY_TEXT) <= 300, "entry text outside 1-300 chars"
+    assert "$41,000" in ENTRY_TEXT, "entry text must carry the one number"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
